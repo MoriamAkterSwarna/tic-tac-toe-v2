@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Advanced Tic Tac Toe Game</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Settings Panel -->
+    <div class="settings-panel" id="settingsPanel">
+      <div class="settings-content">
+        <h2>Game Settings</h2>
+
+        <div class="setting-group">
+          <label>Difficulty Level:</label>
+          <div class="difficulty-buttons">
+            <button class="difficulty-btn active" data-difficulty="easy">
+              Easy
+            </button>
+            <button class="difficulty-btn" data-difficulty="medium">
+              Medium
+            </button>
+            <button class="difficulty-btn" data-difficulty="hard">Hard</button>
+            <button class="difficulty-btn" data-difficulty="impossible">
+              Impossible
+            </button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <label>Who Goes First:</label>
+          <div class="first-player-buttons">
+            <button class="first-btn active" data-first="human">You (X)</button>
+            <button class="first-btn" data-first="computer">
+              Computer (O)
+            </button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <label>
+            <input type="checkbox" id="soundToggle" checked />
+            Sound Effects
+          </label>
+        </div>
+
+        <button class="start-game-btn" id="startGameBtn">Start Game</button>
+      </div>
+    </div>
+
+    <div class="container" id="gameContainer" style="display: none">
+      <!-- Header -->
+      <div class="game-header">
+        <button class="settings-icon-btn" id="settingsIconBtn">⚙️</button>
+        <h1 class="title">Tic Tac Toe</h1>
+        <div class="difficulty-badge" id="difficultyBadge">Easy</div>
+      </div>
+
+      <!-- Score Board -->
+      <div class="scoreboard">
+        <div class="score-item player-score">
+          <span class="score-label">You (X)</span>
+          <span class="score-value" id="playerScore">0</span>
+        </div>
+        <div class="score-item draw-score">
+          <span class="score-label">Draws</span>
+          <span class="score-value" id="drawScore">0</span>
+        </div>
+        <div class="score-item computer-score">
+          <span class="score-label">AI (O)</span>
+          <span class="score-value" id="computerScore">0</span>
+        </div>
+      </div>
+
+      <!-- Turn Indicator -->
+      <div class="turn-indicator">
+        <p id="turnText">Your Turn</p>
+        <div class="timer" id="timer">
+          <span id="moveCount">Move: 1</span>
+        </div>
+      </div>
+
+      <!-- Game Board -->
+      <div class="game-board" id="gameBoard">
+        <div class="cell" data-index="0"></div>
+        <div class="cell" data-index="1"></div>
+        <div class="cell" data-index="2"></div>
+        <div class="cell" data-index="3"></div>
+        <div class="cell" data-index="4"></div>
+        <div class="cell" data-index="5"></div>
+        <div class="cell" data-index="6"></div>
+        <div class="cell" data-index="7"></div>
+        <div class="cell" data-index="8"></div>
+      </div>
+
+      <!-- Game Status Message -->
+      <div class="status-message" id="statusMessage"></div>
+
+      <!-- Control Buttons -->
+      <div class="controls">
+        <button class="control-btn undo-btn" id="undoBtn" disabled>
+          ↶ Undo
+        </button>
+        <button class="control-btn restart-btn" id="restartBtn">
+          🔄 Restart
+        </button>
+        <button class="control-btn hint-btn" id="hintBtn">💡 Hint</button>
+      </div>
+
+      <!-- Move History -->
+      <div class="move-history" id="moveHistory">
+        <h3>Move History</h3>
+        <div class="history-list" id="historyList">
+          <p class="no-moves">No moves yet</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
